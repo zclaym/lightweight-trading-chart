@@ -1,0 +1,31 @@
+{
+  "name": "lightweight-trading-chart",
+  "version": "1.0.0",
+  "description": "Charting app with TradingView Lightweight Charts, Yahoo Finance data, drawing tools and indicators",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "start": "node server/index.js",
+    "preview": "npm run build && npm start",
+    "dev:mock": "MOCK=1 vite",
+    "typecheck": "tsc --noEmit"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^5.3.0",
+    "lightweight-charts": "^5.3.0"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.6.11",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.0"
+  },
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=18.17"
+  }
+}
