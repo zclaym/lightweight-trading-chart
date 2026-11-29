@@ -175,7 +175,9 @@ function mockChart(symbol, interval) {
   let seed = [...symbol].reduce((a, c) => a + c.charCodeAt(0), 0);
   const rand = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
   const n = 600;
-  let price = 50 + rand() * 200;
+  // different price level per symbol (2 … 400) so switching symbols behaves like real data
+  const hash = [...symbol].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);
+  let price = 2 + (hash % 400);
   const end = Math.floor(Date.now() / 1000 / step) * step;
   const bars = [];
   for (let i = n; i > 0; i--) {

@@ -206,6 +206,9 @@ async function loadData() {
       saveState();
     }
     setBars(res.bars, false);
+    // Dragging/zooming the price axis turns autoScale off. Without resetting it, the axis keeps
+    // the previous symbol's price range and a $7 stock ends up far below the visible area.
+    mainSeries.priceScale().applyOptions({ autoScale: true });
     const n = bars.length;
     chart.timeScale().setVisibleLogicalRange({ from: Math.max(0, n - 160), to: n + 12 });
     document.title = `${meta.symbol} ${formatLast()} · Lightweight Trading Chart`;
@@ -278,7 +281,8 @@ function formatLast() {
 }
 
 function changeSymbol(sym: string) {
-  sym = sym.trim().toUpperCase();
+  // allow cashtags like "$WYFI"
+  sym = sym.trim().replace(/^\$+/, '').toUpperCase();
   if (!sym) return;
   state.symbol = sym;
   saveState();
